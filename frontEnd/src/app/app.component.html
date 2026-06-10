@@ -1,0 +1,157 @@
+<div class="page">
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Panel de administración</p>
+        <h1>Personas</h1>
+        <p class="description">
+          Administra la información de contacto y datos principales de cada persona.
+        </p>
+      </div>
+
+      <div class="summary-card">
+        <span class="summary-number">{{ personas.length }}</span>
+        <span class="summary-label">registros activos</span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2>{{ editando ? 'Editar persona' : 'Nueva persona' }}</h2>
+            <p>
+              {{ editando ? 'Actualiza los datos del registro seleccionado.' : 'Completa la información para crear un nuevo registro.' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="form">
+          <div class="field">
+            <label>Nombre completo</label>
+            <input
+              type="text"
+              placeholder="Ej: Carlos Ramírez"
+              [(ngModel)]="personaForm.Nombre"
+            />
+          </div>
+
+          <div class="field">
+            <label>Edad</label>
+            <input
+              type="number"
+              placeholder="Ej: 25"
+              [(ngModel)]="personaForm.Edad"
+            />
+          </div>
+
+          <div class="field">
+            <label>Correo electrónico</label>
+            <input
+              type="email"
+              placeholder="Ej: persona@email.com"
+              [(ngModel)]="personaForm.Correo"
+            />
+          </div>
+
+          <div class="field">
+            <label>Teléfono</label>
+            <input
+              type="text"
+              placeholder="Ej: 3001234567"
+              [(ngModel)]="personaForm.Telefono"
+            />
+          </div>
+
+          <!-- Campo agregado para registrar y editar el canal de contacto preferido -->
+          <div class="field">
+            <label>Canal preferido</label>
+            <input
+              type="text"
+              placeholder="Ej: WhatsApp"
+              [(ngModel)]="personaForm.canalPreferido"
+            />
+          </div>
+
+          <label class="check-option">
+            <input
+              type="checkbox"
+              [(ngModel)]="personaForm.EsEstudiante"
+            />
+            <span>Actualmente es estudiante</span>
+          </label>
+
+          <div class="actions">
+            <button class="btn-primary" type="button" (click)="guardarPersona()">
+              {{ editando ? 'Guardar cambios' : 'Agregar persona' }}
+            </button>
+
+            <button
+              *ngIf="editando"
+              class="btn-secondary"
+              type="button"
+              (click)="cancelarEdicion()"
+            >
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card list-card">
+        <div class="card-header">
+          <div>
+            <h2>Registros</h2>
+            <p>Consulta, edita o elimina la información registrada.</p>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="cargando">
+          <h3>Cargando registros...</h3>
+          <p>Espera un momento.</p>
+        </div>
+
+        <div class="client-list" *ngIf="!cargando">
+          <div class="client-item" *ngFor="let persona of personas">
+            <div class="avatar">
+              {{ persona.Nombre.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="client-info">
+              <h3>{{ persona.Nombre }}</h3>
+              <p>{{ persona.Edad }} años</p>
+              <p>{{ persona.Correo }}</p>
+              <p>{{ persona.Telefono }}</p>
+
+              <!-- Se muestra el canalPreferido almacenado en la base de datos -->
+              <p>Canal: {{ persona.canalPreferido || 'Sin registrar' }}</p>
+            </div>
+
+            <span
+              class="status"
+              [class.status-active]="persona.EsEstudiante"
+              [class.status-inactive]="!persona.EsEstudiante"
+            >
+              {{ persona.EsEstudiante ? 'Estudiante' : 'No estudiante' }}
+            </span>
+
+            <div class="row-actions">
+              <button class="icon-btn edit" type="button" (click)="editarPersona(persona)">
+                Editar
+              </button>
+
+              <button class="icon-btn delete" type="button" (click)="eliminarPersona(persona.Id)">
+                Eliminar
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-state" *ngIf="personas.length === 0">
+            <h3>No hay registros</h3>
+            <p>Agrega el primer registro usando el formulario.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
